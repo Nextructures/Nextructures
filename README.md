@@ -13,15 +13,16 @@ Built with **Python, PySide6, OpenGL, IfcOpenShell, and optional C# .NET Open AP
 
 ---
 
-## Download Windows Installer & Portable Edition
+## Download Latest Windows Release (Always Up-to-Date)
 
-Get the ready-to-install Windows package directly from **GitHub Releases** (automatically built & verified via GitHub Actions on every tagged release):
+Only the **latest verified release** is kept published so you never download an outdated build. Click below for a direct 1-click download — no Python, login, or license key required:
 
-| Package | Description | Download |
+| Package | Description | Direct Download |
 | :--- | :--- | :--- |
-| **Windows Installer (`.exe`)** | One-click Inno Setup installer (`Nextructures_2027_V7.0_Setup.exe`) — no Python required | [Download Latest `.exe`](https://github.com/Nextructures/Nextructures/releases/latest) |
-| **Portable Archive (`.zip`)** | Standalone folder (`Nextructures_2027_V7.0_Setup.zip`) — extract & run `Nextructures.exe` | [Download Latest `.zip`](https://github.com/Nextructures/Nextructures/releases/latest) |
-| **Checksums & Source Code** | `SHA256SUMS.txt` verification file + full MIT source code (`.zip` / `.tar.gz`) | [All Releases](https://github.com/Nextructures/Nextructures/releases) |
+| **Windows Installer (`.exe`)** | One-click Inno Setup installer (`Nextructures_2027_V7.0_Setup.exe`) — recommended | [Download `.exe` (Latest)](https://github.com/Nextructures/Nextructures/releases/latest/download/Nextructures_2027_V7.0_Setup.exe) |
+| **Portable Archive (`.zip`)** | Standalone folder (`Nextructures_2027_V7.0_Setup.zip`) — extract & run `Nextructures.exe` | [Download `.zip` (Latest)](https://github.com/Nextructures/Nextructures/releases/latest/download/Nextructures_2027_V7.0_Setup.zip) |
+| **SHA-256 Checksums** | Verify download integrity (`SHA256SUMS.txt`) | [Download Checksums](https://github.com/Nextructures/Nextructures/releases/latest/download/SHA256SUMS.txt) |
+| **Release Notes & Source Code** | Latest changelog + full MIT source archives | [Latest Release Page](https://github.com/Nextructures/Nextructures/releases/latest) |
 
 > *Why Releases instead of committing `.exe` / `.zip` inside git?* GitHub Releases gives fast CDN downloads, keeps `git clone` small and clean, supports automatic in-app SHA-256 update checks, and avoids GitHub's 100 MB file-size limit.
 

@@ -58,9 +58,24 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          make_latest: "true"
           generate_release_notes: true
           files: |
             dist/installer/Nextructures_2027_V7.0_Setup.exe
             dist/installer/Nextructures_2027_V7.0_Setup.zip
             dist/installer/latest.json
             dist/installer/SHA256SUMS.txt
+
+      - name: Keep only the latest release on GitHub Releases page
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CURRENT_TAG: ${{ github.ref_name }}
+        shell: pwsh
+        run: |
+          $releases = gh release list --repo "${{ github.repository }}" --limit 100 --json tagName | ConvertFrom-Json
+          foreach ($rel in $releases) {
+            if ($rel.tagName -ne $env:CURRENT_TAG) {
+              Write-Host "Removing superseded release: $($rel.tagName)"
+              gh release delete $rel.tagName --repo "${{ github.repository }}" --yes
+            }
+          }
