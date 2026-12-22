@@ -66,12 +66,25 @@ jobs:
             dist/installer/latest.json
             dist/installer/SHA256SUMS.txt
 
-      - name: Keep only the latest release on GitHub Releases page
+      - name: Remove stale assets in current release and supersede older releases
         env:
           GH_TOKEN: ${{ github.token }}
           CURRENT_TAG: ${{ github.ref_name }}
         shell: pwsh
         run: |
+          $keep = @(
+            "Nextructures_2027_V7.0_Setup.exe",
+            "Nextructures_2027_V7.0_Setup.zip",
+            "latest.json",
+            "SHA256SUMS.txt"
+          )
+          $assets = (gh release view $env:CURRENT_TAG --repo "${{ github.repository }}" --json assets | ConvertFrom-Json).assets
+          foreach ($a in $assets) {
+            if ($keep -notcontains $a.name) {
+              Write-Host "Deleting stale asset: $($a.name)"
+              gh release delete-asset $env:CURRENT_TAG $a.name --repo "${{ github.repository }}" --yes
+            }
+          }
           $releases = gh release list --repo "${{ github.repository }}" --limit 100 --json tagName | ConvertFrom-Json
           foreach ($rel in $releases) {
             if ($rel.tagName -ne $env:CURRENT_TAG) {
