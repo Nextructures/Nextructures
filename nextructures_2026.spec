@@ -13,7 +13,7 @@ compile the bridge locally against their own installed SDK.
 """
 
 import os
-from PyInstaller.utils.hooks import collect_submodules
+from PyInstaller.utils.hooks import collect_all, collect_submodules
 
 block_cipher = None
 PROJECT_ROOT = os.path.abspath(SPECPATH) if 'SPECPATH' in globals() else os.path.abspath(os.getcwd())
@@ -85,7 +85,8 @@ for opt_dir in ['Bitmaps', 'Environments']:
 # No proprietary binaries bundled.
 binaries = []
 
-# Hidden imports needed for PySide6 and core submodules
+# Collect open-source native extensions/data/schemas so fresh Windows PCs
+# work immediately with zero missing DLLs or Python installation required.
 hiddenimports = [
     'PySide6.QtOpenGLWidgets',
     'PySide6.QtCore',
@@ -97,7 +98,18 @@ hiddenimports = [
     'hashlib',
     'urllib.request',
     'urllib.error',
+    'OpenGL.platform.win32',
+    'OpenGL.arrays.ctypesarrays',
+    'OpenGL.arrays.numpymodule',
 ]
+for _pkg in ('ifcopenshell', 'shapely', 'ezdxf', 'OpenGL'):
+    try:
+        _p_datas, _p_bins, _p_hidden = collect_all(_pkg)
+        datas += _p_datas
+        binaries += _p_bins
+        hiddenimports += _p_hidden
+    except Exception:
+        pass
 hiddenimports += collect_submodules('core')
 hiddenimports += collect_submodules('gui')
 hiddenimports += collect_submodules('drawings')
@@ -134,7 +146,7 @@ exe = EXE(
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
-    upx=True,
+    upx=False,
     console=False,
     disable_windowed_traceback=False,
     argv_emulation=False,
@@ -149,7 +161,7 @@ coll = COLLECT(
     a.zipfiles,
     a.datas,
     strip=False,
-    upx=True,
+    upx=False,
     upx_exclude=[],
     name='Nextructures_2026',
 )
