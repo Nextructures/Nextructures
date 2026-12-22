@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build & Packaging
+dist/
+build/
+*.spec.bak
+*.egg-info/
+*.exe
+*.zip
+*.tsep
+
+# .NET / C# Build Outputs & Proprietary SDKs (NEVER commit Trimble/Tekla DLLs!)
+bin/
+obj/
+*.dll
+*.pdb
+*.nupkg
+*.cache
+.vs/
+.idea/
+Tekla.Structures*.xml
+Tekla.Common*.xml
+Tekla.Technology*.xml
+
+# Local Secrets, Databases & Runtime State
+.env
+.env.*
+*.env
+.active_license.json
+.session_cache.json
+license_policy.json
+auth_vault.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Proprietary Engineering Models & Sample Outputs (NEVER commit client models!)
+*.db1
+*.db2
+*.db1.bak
+*.db2.bak
+*.dg
+*.uel
+*.xs
+ModelsFromEngineers/
+TeklaStructuresModels/
+demo_output/
+nc1_out/
+nc1_out_test/
+cli_nc1_out/
+scratch/
+temp/
+Walkthrough.txt
+out.txt
+export_test.dxf
+export_test.pdf
+
+# Proprietary assembly reflection dumps & stale certification JSONs
+*reflection*.json
+*parity_certificate*.json
+

@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <RootNamespace>OpenBIM.Bridge</RootNamespace>
+    <!--
+      IMPORTANT (MIT Open-Source Compliance):
+      Proprietary Tekla Structures assemblies are NOT included in this repository
+      and MUST NOT be redistributed. Provide the path to your own licensed Tekla
+      installation via environment variable TEKLA_BIN or MSBuild property:
+        dotnet build -p:TeklaBinDir="C:\Program Files\Tekla Structures\2022.0\bin"
+    -->
+    <TeklaBinDir Condition="'$(TeklaBinDir)' == '' and '$(TEKLA_BIN)' != ''">$(TEKLA_BIN)</TeklaBinDir>
+    <TeklaBinDir Condition="'$(TeklaBinDir)' == '' and Exists('C:\Program Files\Tekla Structures\2022.0\bin\Tekla.Structures.Model.dll')">C:\Program Files\Tekla Structures\2022.0\bin</TeklaBinDir>
+    <TeklaBinDir Condition="'$(TeklaBinDir)' == '' and Exists('C:\Program Files\Tekla Structures\2023.0\bin\Tekla.Structures.Model.dll')">C:\Program Files\Tekla Structures\2023.0\bin</TeklaBinDir>
+    <TeklaBinDir Condition="'$(TeklaBinDir)' == '' and Exists('C:\Program Files\Tekla Structures\2024.0\bin\Tekla.Structures.Model.dll')">C:\Program Files\Tekla Structures\2024.0\bin</TeklaBinDir>
+    <TeklaBinDir Condition="'$(TeklaBinDir)' == '' and Exists('C:\Program Files\Tekla Structures\2025.0\bin\Tekla.Structures.Model.dll')">C:\Program Files\Tekla Structures\2025.0\bin</TeklaBinDir>
+    <TeklaBinDir Condition="'$(TeklaBinDir)' == '' and Exists('..\..\2022.0\bin\Tekla.Structures.Model.dll')">..\..\2022.0\bin</TeklaBinDir>
+    <AppendTargetFrameworkToOutputPath>true</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <Target Name="ValidateTeklaBinDir" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="'$(TeklaBinDir)' == '' or !Exists('$(TeklaBinDir)\Tekla.Structures.Model.dll')"
+           Text="Tekla Structures SDK not found. Set TEKLA_BIN or pass -p:TeklaBinDir=&quot;C:\Program Files\Tekla Structures\2022.0\bin&quot;. Proprietary Tekla DLLs are not bundled with this open-source project." />
+  </Target>
+
+  <ItemGroup>
+    <!-- Private=False guarantees proprietary Trimble/Tekla DLLs are NEVER copied to output/dist -->
+    <Reference Include="Tekla.Structures.Model">
+      <HintPath>$(TeklaBinDir)\Tekla.Structures.Model.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Tekla.Structures">
+      <HintPath>$(TeklaBinDir)\Tekla.Structures.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Tekla.Structures.Drawing">
+      <HintPath>$(TeklaBinDir)\Tekla.Structures.Drawing.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Tekla.Structures.Plugins">
+      <HintPath>$(TeklaBinDir)\Tekla.Structures.Plugins.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Text.Json" Version="9.0.5" />
+  </ItemGroup>
+</Project>

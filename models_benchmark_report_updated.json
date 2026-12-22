@@ -1,0 +1,83 @@
+[
+  {
+    "index": 1,
+    "model_name": "2451005U (890-PR-001-PAR105)",
+    "path": "d:\\K2\\TEKLA\\ModelsFromEngineers\\2451005U (890-PR-001-PAR105)",
+    "status": "PASSED",
+    "elapsed_seconds": 10.0,
+    "total_objects": 610,
+    "error": null
+  },
+  {
+    "index": 2,
+    "model_name": "2451047(19-6)",
+    "path": "d:\\K2\\TEKLA\\ModelsFromEngineers\\2451047(19-6)",
+    "status": "PASSED",
+    "elapsed_seconds": 7.77,
+    "total_objects": 1579,
+    "error": null
+  },
+  {
+    "index": 3,
+    "model_name": "2451052-(890-PR-008)-old",
+    "path": "d:\\K2\\TEKLA\\ModelsFromEngineers\\2451052-(890-PR-008)-old",
+    "status": "PASSED",
+    "elapsed_seconds": 5.51,
+    "total_objects": 915,
+    "error": null
+  },
+  {
+    "index": 4,
+    "model_name": "2451052-grating revision",
+    "path": "d:\\K2\\TEKLA\\ModelsFromEngineers\\2451052-grating revision",
+    "status": "PASSED",
+    "elapsed_seconds": 2.78,
+    "total_objects": 915,
+    "error": null
+  },
+  {
+    "index": 5,
+    "model_name": "2451175-PRS226(887-PR-001-S4) -FAB",
+    "path": "d:\\K2\\TEKLA\\ModelsFromEngineers\\2451175-PRS226(887-PR-001-S4) -FAB",
+    "status": "PASSED",
+    "elapsed_seconds": 3.79,
+    "total_objects": 701,
+    "error": null
+  },
+  {
+    "index": 6,
+    "model_name": "2451175_Steel_08-10-2025",
+    "path": "d:\\K2\\TEKLA\\ModelsFromEngineers\\2451175_Steel_08-10-2025",
+    "status": "PASSED",
+    "elapsed_seconds": 12.2,
+    "total_objects": 24682,
+    "error": null
+  },
+  {
+    "index": 7,
+    "model_name": "P065703-17-7-2026",
+    "path": "d:\\K2\\TEKLA\\ModelsFromEngineers\\P065703-17-7-2026",
+    "status": "PASSED",
+    "elapsed_seconds": 2891.49,
+    "total_objects": 53061,
+    "error": null
+  },
+  {
+    "index": 8,
+    "model_name": "PAR113(890-PAR-113)",
+    "path": "d:\\K2\\TEKLA\\ModelsFromEngineers\\PAR113(890-PAR-113)",
+    "status": "PASSED",
+    "elapsed_seconds": 8.2,
+    "total_objects": 1359,
+    "error": null
+  },
+  {
+    "index": 9,
+    "model_name": "PRS226_00_100325",
+    "path": "d:\\K2\\TEKLA\\ModelsFromEngineers\\PRS226_00_100325",
+    "status": "PASSED",
+    "elapsed_seconds": 3.6,
+    "total_objects": 701,
+    "error": null
+  }
+]

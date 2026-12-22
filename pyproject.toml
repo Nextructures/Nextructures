@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nextructures"
+version = "2027.7.0"
+description = "Nextructures 2027 V7.0 -- Open-Source 3D Structural Steel & Concrete Detailing BIM Platform (MIT License)"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Khalid Ragab", email = "khalidragab0101@gmail.com" }
+]
+keywords = [
+    "structural-engineering",
+    "steel-detailing",
+    "openbim",
+    "ifc4",
+    "dstv",
+    "nc1",
+    "cnc",
+    "bim",
+    "cad",
+    "shop-drawings",
+    "rebar",
+    "clash-detection",
+    "pyside6",
+    "opengl",
+]
+requires-python = ">=3.10,<3.16"
+dependencies = [
+    "PySide6>=6.6,<7",
+    "ifcopenshell>=0.7",
+    "numpy>=1.26,<3",
+    "packaging>=23.0",
+    "pymysql>=1.1",
+    "ezdxf>=1.1",
+    "PyOpenGL>=3.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pyinstaller>=6.5",
+    "ruff>=0.4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"

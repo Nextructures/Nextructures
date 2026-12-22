@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>BOM Report - OpenBIM Portal Frame</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f6f8; }
+  h1 { color: #1e293b; }
+  table { width: 100%; border-collapse: collapse; margin-top: 15px; background: #ffffff; }
+  th { background-color: #0f172a; color: #ffffff; padding: 10px; text-align: left; }
+  td { border-bottom: 1px solid #cbd5e1; padding: 8px; }
+  tr:nth-child(even) { background-color: #f8fafc; }
+  .total-row { font-weight: bold; background-color: #e2e8f0; }
+</style>
+</head>
+<body>
+<h1>Bill of Materials (BOM) — OpenBIM Portal Frame</h1>
+<table>
+  <thead>
+    <tr><th>Pos Mark</th><th>Type</th><th>Profile / Spec</th><th>Material</th><th>Quantity</th><th>Length (mm)</th><th>Weight (kg)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>C1</td><td>COLUMN</td><td>W14X82</td><td>A992</td><td>6</td><td>4000.0</td><td>488.40</td></tr>
+    <tr><td>B1</td><td>BEAM</td><td>HEA300</td><td>S355JR</td><td>4</td><td>6000.0</td><td>529.80</td></tr>
+  </tbody>
+  <tfoot>
+    <tr class='total-row'><td colspan='4'>TOTALS</td><td>10</td><td>-</td><td>5049.60 kg</td></tr>
+  </tfoot>
+</table>
+</body>
+</html>
