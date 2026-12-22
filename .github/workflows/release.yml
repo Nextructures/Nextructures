@@ -26,6 +26,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-dev.txt
 
+      - name: Startup import smoke test (Python 3.12)
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -c "import core.assembly_numbering, gui.home_screen, gui.main_window; print('Startup imports OK')"
+
       - name: Build standalone app (PyInstaller)
         run: pyinstaller nextructures_2026.spec --noconfirm
 

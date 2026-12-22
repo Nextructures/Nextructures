@@ -9,6 +9,8 @@ Includes comprehensive Bill of Materials (BOM) summary table generation with uni
 dimensions, material grades, profile sections, and component breakdowns.
 """
 
+from __future__ import annotations
+
 import hashlib
 import json
 import math
