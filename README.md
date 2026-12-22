@@ -3,8 +3,8 @@
 **Free & Open-Source 3D Structural Steel & Concrete Detailing BIM Platform (MIT License)**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/Nextructures/Nextructures?label=Download%20Latest&color=0284c7)](https://github.com/Nextructures/Nextructures/releases/latest)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-0078d4.svg)](https://github.com/Nextructures/Nextructures/releases/latest)
+[![Download Windows Installer](https://img.shields.io/badge/Download-Windows%20Installer%20(.exe)%20V7.0-0284c7?style=flat&logo=windows)](https://github.com/Nextructures/Nextructures/releases/download/v2027.7.0/Nextructures_2027_V7.0_Setup.exe)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-0078d4.svg)](https://github.com/Nextructures/Nextructures/releases/download/v2027.7.0/Nextructures_2027_V7.0_Setup.exe)
 [![Python](https://img.shields.io/badge/Python-3.10%20–%203.15-3776ab.svg)](pyproject.toml)
 
 Built with **Python, PySide6, OpenGL, IfcOpenShell, and optional C# .NET Open API tooling** across **320+ iterative engineering phases** — designed for structural steel detailers, fabrication shops, BIM engineers, and developers building modern open-standard CAD/BIM workflows.
@@ -13,16 +13,17 @@ Built with **Python, PySide6, OpenGL, IfcOpenShell, and optional C# .NET Open AP
 
 ---
 
-## Download Latest Windows Release (Always Up-to-Date)
+## Direct Download — Nextructures 2027 V7.0 (Windows)
 
-Only the **latest verified release** is kept published so you never download an outdated build. Click below for a direct 1-click download — no Python, login, or license key required:
+[![Download Nextructures 2027 V7.0 for Windows](https://img.shields.io/badge/⬇_DOWNLOAD_NOW-Nextructures_2027_V7.0_Setup.exe_(91.3_MB)-0057a8?style=for-the-badge)](https://github.com/Nextructures/Nextructures/releases/download/v2027.7.0/Nextructures_2027_V7.0_Setup.exe)
 
-| Package | Description | Direct Download |
+Click the button above to download the **exact latest installer immediately** — no Python, no login, and no license key required:
+
+| Package | Description | Direct 1-Click Download |
 | :--- | :--- | :--- |
-| **Windows Installer (`.exe`)** | One-click Inno Setup installer (`Nextructures_2027_V7.0_Setup.exe`) — recommended | [Download `.exe` (Latest)](https://github.com/Nextructures/Nextructures/releases/latest/download/Nextructures_2027_V7.0_Setup.exe) |
-| **Portable Archive (`.zip`)** | Standalone folder (`Nextructures_2027_V7.0_Setup.zip`) — extract & run `Nextructures.exe` | [Download `.zip` (Latest)](https://github.com/Nextructures/Nextructures/releases/latest/download/Nextructures_2027_V7.0_Setup.zip) |
-| **SHA-256 Checksums** | Verify download integrity (`SHA256SUMS.txt`) | [Download Checksums](https://github.com/Nextructures/Nextructures/releases/latest/download/SHA256SUMS.txt) |
-| **Release Notes & Source Code** | Latest changelog + full MIT source archives | [Latest Release Page](https://github.com/Nextructures/Nextructures/releases/latest) |
+| **Windows Installer (`.exe`)** | One-click Inno Setup installer (`91.3 MB`) — **recommended** | [Download `Nextructures_2027_V7.0_Setup.exe`](https://github.com/Nextructures/Nextructures/releases/download/v2027.7.0/Nextructures_2027_V7.0_Setup.exe) |
+| **Portable Archive (`.zip`)** | Standalone folder (`136 MB`) — extract & run `Nextructures.exe` | [Download `Nextructures_2027_V7.0_Setup.zip`](https://github.com/Nextructures/Nextructures/releases/download/v2027.7.0/Nextructures_2027_V7.0_Setup.zip) |
+| **SHA-256 Checksums** | Verify file integrity (`SHA256SUMS.txt`) | [Download `SHA256SUMS.txt`](https://github.com/Nextructures/Nextructures/releases/download/v2027.7.0/SHA256SUMS.txt) |
 
 > *Why Releases instead of committing `.exe` / `.zip` inside git?* GitHub Releases gives fast CDN downloads, keeps `git clone` small and clean, supports automatic in-app SHA-256 update checks, and avoids GitHub's 100 MB file-size limit.
 
