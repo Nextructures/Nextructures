@@ -68,3 +68,7 @@ export_test.pdf
 *reflection*.json
 *parity_certificate*.json
 
+# Legacy optional server folder (not part of open-source desktop repo)
+server/
+
+

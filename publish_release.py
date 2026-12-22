@@ -48,7 +48,7 @@ def main() -> None:
         sys.exit(1)
 
     installer_dir = PROJECT_ROOT / "dist" / "installer"
-    candidates = ["Nextructures_2026_Setup.exe", "Nextructures_2026_Setup.zip", "latest.json"]
+    candidates = ["Nextructures_2027_V7.0_Setup.exe", "Nextructures_2027_V7.0_Setup.zip", "latest.json"]
     files = [installer_dir / name for name in candidates if (installer_dir / name).is_file()]
     if not files:
         print(f"[ERROR] No release artifacts found in {installer_dir}. Run 'py build_installer.py' first.")

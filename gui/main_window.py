@@ -1241,9 +1241,10 @@ class MainWindow(QMainWindow):
         import_menu = menu.addMenu("Import")
         self._file_submenus.append(import_menu)
         import_menu.addAction("IFC Model (.ifc)", self._open_model)
-        import_menu.addAction("Tekla Model Folder / .db1", self._extract_tekla)
-        import_menu.addAction("CAD Drawing (DWG / DXF / DGN)", self._import_cad_drawing)
-        import_menu.addAction("3D Geometry (STEP / IGES / SKP / OBJ / STL)", self._import_3d_geometry)
+        import_menu.addAction("OpenBIM Package (.nxtpkg)", self._open_model)
+        import_menu.addAction("Model Folder (IFC / NC1 / .nxtpkg)", self._extract_tekla)
+        import_menu.addAction("CAD Drawing (DXF)", self._import_cad_drawing)
+        import_menu.addAction("3D Reference Mesh (OBJ / STL)", self._import_3d_geometry)
         import_menu.addSeparator()
         import_menu.addAction("Reference Model (IFC Overlay)", self._open_reference_model_dialog)
 

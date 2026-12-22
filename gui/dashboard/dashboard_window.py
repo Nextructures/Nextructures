@@ -366,7 +366,7 @@ class DashboardWindow(QDialog):
         lic_form = QFormLayout(grp_license)
         lic_form.setSpacing(10)
 
-        self.lbl_lic_tier = QLabel("COMMUNITY FREE (100% Free Open-Source)")
+        self.lbl_lic_tier = QLabel("MIT Open Source (No Login Required)")
         self.lbl_lic_tier.setFont(QFont("Segoe UI", 11, QFont.Weight.Bold))
         self.lbl_lic_tier.setStyleSheet("color: #10b981;")
         lic_form.addRow("License Tier:", self.lbl_lic_tier)

@@ -12,11 +12,12 @@ import json
 import time
 import pytest
 from core.licensing import LicensePolicyManager, LicensePolicyMode, LicenseTier
-from server.api.dashboard_server import (
-    save_server_policy, load_server_policy,
-    save_lead_quote_request, get_quote_requests,
-    generate_key
-)
+_srv_mod = pytest.importorskip("server.api.dashboard_server", reason="Optional server package excluded from OSS desktop repo")
+save_server_policy = _srv_mod.save_server_policy
+load_server_policy = _srv_mod.load_server_policy
+save_lead_quote_request = _srv_mod.save_lead_quote_request
+get_quote_requests = _srv_mod.get_quote_requests
+generate_key = _srv_mod.generate_key
 
 
 def test_quote_request_local_fallback():

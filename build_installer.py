@@ -135,7 +135,7 @@ def compile_inno_setup(iscc_bin: Path) -> Optional[Path]:
         print("[ERROR] Inno Setup compiler failed!")
         return None
 
-    setup_exe = PROJECT_ROOT / "dist" / "installer" / "Nextructures_2026_Setup.exe"
+    setup_exe = PROJECT_ROOT / "dist" / "installer" / "Nextructures_2027_V7.0_Setup.exe"
     if setup_exe.exists():
         print(f"[OK] Setup executable created: {setup_exe}")
         return setup_exe
@@ -231,24 +231,24 @@ def main():
     if iscc:
         print(f"[INFO] Found Inno Setup Compiler: {iscc}")
         setup_exe = compile_inno_setup(iscc)
-        portable_zip = installer_out_dir / "Nextructures_2026_Setup.zip"
+        portable_zip = installer_out_dir / "Nextructures_2027_V7.0_Setup.zip"
         create_portable_zip(dist_app_dir, portable_zip)
         if setup_exe:
             target_file = setup_exe
-            target_url = f"https://github.com/{GITHUB_REPO}/releases/download/v{__version__}/Nextructures_2026_Setup.exe"
+            target_url = f"https://github.com/{GITHUB_REPO}/releases/download/v{__version__}/Nextructures_2027_V7.0_Setup.exe"
         else:
             target_file = portable_zip
-            target_url = f"https://github.com/{GITHUB_REPO}/releases/download/v{__version__}/Nextructures_2026_Setup.zip"
+            target_url = f"https://github.com/{GITHUB_REPO}/releases/download/v{__version__}/Nextructures_2027_V7.0_Setup.zip"
     else:
         if not args.portable_only:
             print("[INFO] Inno Setup compiler (ISCC.exe) not found on system.")
             print("       To enable building .exe installers, run: winget install JRSoftware.InnoSetup")
             print("       Proceeding with standalone portable distribution...")
 
-        portable_zip = installer_out_dir / f"Nextructures_2026_Setup.zip"
+        portable_zip = installer_out_dir / "Nextructures_2027_V7.0_Setup.zip"
         create_portable_zip(dist_app_dir, portable_zip)
         target_file = portable_zip
-        target_url = f"https://github.com/{GITHUB_REPO}/releases/download/v{__version__}/Nextructures_2026_Setup.zip"
+        target_url = f"https://github.com/{GITHUB_REPO}/releases/download/v{__version__}/Nextructures_2027_V7.0_Setup.zip"
 
     # 4. Release Manifest
     if target_file and target_file.exists():

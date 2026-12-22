@@ -836,29 +836,16 @@ class HomeScreenWindow(QMainWindow):
         actions_layout = QHBoxLayout()
         actions_layout.setSpacing(12)
         
-        # License Status Badge (Clickable)
-        self.btn_license_badge = QPushButton()
-        self.btn_license_badge.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.btn_license_badge.setToolTip("Click to view software entitlement or activate license key")
-        self.btn_license_badge.clicked.connect(self._open_license_dialog)
+        # Open-Source Badge (no login or license key required)
+        self.btn_license_badge = QPushButton("MIT Open Source")
+        self.btn_license_badge.setCursor(Qt.CursorShape.ArrowCursor)
+        self.btn_license_badge.setEnabled(False)
+        self.btn_license_badge.setToolTip("Nextructures 2027 V7.0 is 100% free and open source under the MIT License -- no login required.")
         self._refresh_license_badge()
 
+        # Hidden in open-source build (no login required)
         self.btn_auth = QPushButton("Sign In")
-        self.btn_auth.setStyleSheet("""
-            QPushButton {
-                background: transparent;
-                border: 1px solid #cbd5e1;
-                color: #0f172a;
-                padding: 7px 14px;
-                border-radius: 6px;
-                font-weight: 500;
-            }
-            QPushButton:hover {
-                background: #f1f5f9;
-                border: 1px solid #0057a8;
-            }
-        """)
-        self.btn_auth.clicked.connect(self._open_auth_dialog)
+        self.btn_auth.setVisible(False)
 
         self.btn_logout = QPushButton("Sign Out")
         self.btn_logout.setStyleSheet("""
@@ -902,7 +889,7 @@ class HomeScreenWindow(QMainWindow):
         self.btn_update_badge.setIcon(RibbonIconPainter.get_icon("redraw"))
         self.btn_update_badge.setIconSize(QSize(16, 16))
         self.btn_update_badge.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.btn_update_badge.setToolTip("Check for Nextructures 2026 software updates")
+        self.btn_update_badge.setToolTip("Check for Nextructures 2027 V7.0 software updates")
         self.btn_update_badge.setStyleSheet("""
             QPushButton {
                 background: rgba(2, 132, 199, 0.08);
@@ -1109,11 +1096,11 @@ class HomeScreenWindow(QMainWindow):
             return btn
 
         btn_imp_tekla = make_action_card(
-            "Import Industry Detailing Model", 
-            "Direct native folder (.db1 auto-detected) with high-speed ingestion", 
+            "Open Model Folder (IFC / .nxtpkg / NC1)", 
+            "Auto-merges IFC4 models, lossless .nxtpkg packages, and DSTV .nc1 files", 
             "ref model", 
             self._direct_import_industry_detailing,
-            badge_text="\u2605 Auto-Detect .db1",
+            badge_text="IFC4 / .nxtpkg",
             badge_color="#0057a8"
         )
         btn_imp_ifc = make_action_card(
@@ -1126,26 +1113,26 @@ class HomeScreenWindow(QMainWindow):
         )
         btn_imp_cad = make_action_card(
             "Import CAD Drawing / Reference", 
-            "2D/3D AutoCAD & MicroStation vector files (DWG, DXF, DGN)", 
+            "2D/3D AutoCAD DXF vector reference files (real entity coordinates)", 
             "Plate", 
             self._direct_import_cad,
-            badge_text="DWG / DXF",
+            badge_text="DXF",
             badge_color="#f59e0b"
         )
         btn_imp_step = make_action_card(
-            "Import STEP / IGES / 3D Mesh", 
-            "Manufacturing solids (.stp, .iges) and 3D meshes (.skp, .obj, .stl)", 
+            "Import 3D Mesh (OBJ / STL)", 
+            "Reference polygon meshes (.obj, ASCII/binary .stl)", 
             "Polygon Void Cut", 
             self._direct_import_step_mesh,
-            badge_text="STEP / SKP",
+            badge_text="OBJ / STL",
             badge_color="#8b5cf6"
         )
         btn_create = make_action_card(
-            "Create New Tekla Model", 
-            "Create a native Tekla Structures (.db1) model with full directory structure", 
+            "Create New Model", 
+            "Initialize a clean Nextructures 3D structural project (.nxtpkg / IFC4)", 
             "New view", 
             self._direct_create_blank,
-            badge_text="Tekla .db1",
+            badge_text="New Project",
             badge_color="#ea580c"
         )
 
@@ -1849,74 +1836,18 @@ class HomeScreenWindow(QMainWindow):
         from gui.ribbon_icons import RibbonIconPainter
         self.btn_license_badge.setIcon(RibbonIconPainter.get_icon("Properties"))
         self.btn_license_badge.setIconSize(QSize(16, 16))
-        policy = self.license_mgr.get_current_policy()
-        lic = self.license_mgr.active_license
-
-        if policy == LicensePolicyMode.COMMUNITY_FREE:
-            self.btn_license_badge.setText("Community Edition (Free Access)")
-            self.btn_license_badge.setStyleSheet("""
-                QPushButton {
-                    background-color: rgba(22, 163, 74, 0.12);
-                    color: #16a34a;
-                    border: 1px solid #86efac;
-                    padding: 6px 14px;
-                    border-radius: 14px;
-                    font-size: 11px;
-                    font-weight: bold;
-                }
-                QPushButton:hover {
-                    background-color: rgba(22, 163, 74, 0.22);
-                }
-            """)
-        elif policy == LicensePolicyMode.TRIAL_GRACE:
-            self.btn_license_badge.setText("14-Day Free Evaluation")
-            self.btn_license_badge.setStyleSheet("""
-                QPushButton {
-                    background-color: rgba(217, 119, 6, 0.12);
-                    color: #d97706;
-                    border: 1px solid #fde68a;
-                    padding: 6px 14px;
-                    border-radius: 14px;
-                    font-size: 11px;
-                    font-weight: bold;
-                }
-                QPushButton:hover {
-                    background-color: rgba(217, 119, 6, 0.22);
-                }
-            """)
-        else: # LICENSE_REQUIRED
-            if lic and not lic.is_expired():
-                self.btn_license_badge.setText(f"Licensed ({lic.tier.value})")
-                self.btn_license_badge.setStyleSheet("""
-                    QPushButton {
-                        background-color: rgba(22, 163, 74, 0.12);
-                        color: #16a34a;
-                        border: 1px solid #86efac;
-                        padding: 6px 14px;
-                        border-radius: 14px;
-                        font-size: 11px;
-                        font-weight: bold;
-                    }
-                    QPushButton:hover {
-                        background-color: rgba(22, 163, 74, 0.22);
-                    }
-                """)
-            else:
-                self.btn_license_badge.setText("License Required -- Activate")
-                self.btn_license_badge.setStyleSheet("""
-                    QPushButton {
-                        background-color: rgba(220, 38, 38, 0.12);
-                        color: #dc2626;
-                        border: 1px solid #fca5a5;
-                        padding: 6px 14px;
-                        border-radius: 14px;
-                        font-size: 11px;
-                        font-weight: bold;
-                    }
-                    QPushButton:hover {
-                        background-color: rgba(220, 38, 38, 0.22);
-                    }
-                """)
+        self.btn_license_badge.setText("MIT Open Source")
+        self.btn_license_badge.setStyleSheet("""
+            QPushButton {
+                background-color: rgba(22, 163, 74, 0.12);
+                color: #16a34a;
+                border: 1px solid #86efac;
+                padding: 6px 14px;
+                border-radius: 14px;
+                font-size: 11px;
+                font-weight: bold;
+            }
+        """)
 
     def _open_license_dialog(self) -> None:
         dlg = LicenseManagerDialog(self.license_mgr, self.current_session, self)
@@ -1924,11 +1855,7 @@ class HomeScreenWindow(QMainWindow):
         dlg.exec()
 
     def _can_access_workspace(self) -> bool:
-        allowed, msg = self.license_mgr.check_feature_access("3D_WORKSPACE", self.current_session)
-        if not allowed:
-            QMessageBox.warning(self, "NexTructures License Required", msg)
-            self._open_license_dialog()
-            return False
+        """Full open-source build: workspace is always unlocked, no login or license required."""
         return True
 
     def _open_selected_recent_project(self) -> None:

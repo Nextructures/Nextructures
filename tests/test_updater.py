@@ -71,7 +71,7 @@ def test_manifest_serialization():
         "release_date": "2026-10-01",
         "title": "Nextructures 2026 Feature Release",
         "release_notes": "- New automated connection solver\n- Performance updates",
-        "download_url": "https://github.com/Nextructures/Nextructures/releases/download/v2027.7.0/Nextructures_2026_Setup.exe",
+        "download_url": "https://github.com/Nextructures/Nextructures/releases/download/v2027.7.0/Nextructures_2027_V7.0_Setup.exe",
         "sha256": "abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890",
         "file_size": 1048576,
         "mandatory": False,
