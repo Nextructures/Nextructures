@@ -2,9 +2,42 @@
 
 **Free & Open-Source 3D Structural Steel & Concrete Detailing BIM Platform (MIT License)**
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/Nextructures/Nextructures?label=Download%20Latest&color=0284c7)](https://github.com/Nextructures/Nextructures/releases/latest)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-0078d4.svg)](https://github.com/Nextructures/Nextructures/releases/latest)
+[![Python](https://img.shields.io/badge/Python-3.10%20–%203.15-3776ab.svg)](pyproject.toml)
+
 Built with **Python, PySide6, OpenGL, IfcOpenShell, and optional C# .NET Open API tooling** across **320+ iterative engineering phases** — designed for structural steel detailers, fabrication shops, BIM engineers, and developers building modern open-standard CAD/BIM workflows.
 
-> **Independent Open-Source Project:** Nextructures is a free, MIT-licensed engineering platform created by **Khalid Ragab**. It focuses on open BIM interoperability (IFC4/IFC4x3, DSTV `.nc1`, DXF, `.nxtpkg` v1.0) and optional local integration compiled against a user's own licensed CAD/BIM SDK.
+> **Independent Open-Source Project:** Nextructures is a free, MIT-licensed engineering platform created by **Khalid Ragab** — zero login required, zero license keys, zero telemetry, and zero bundled proprietary DLLs.
+
+---
+
+## Download Windows Installer & Portable Edition
+
+Get the ready-to-install Windows package directly from **GitHub Releases** (automatically built & verified via GitHub Actions on every tagged release):
+
+| Package | Description | Download |
+| :--- | :--- | :--- |
+| **Windows Installer (`.exe`)** | One-click Inno Setup installer (`Nextructures_2027_V7.0_Setup.exe`) — no Python required | [Download Latest `.exe`](https://github.com/Nextructures/Nextructures/releases/latest) |
+| **Portable Archive (`.zip`)** | Standalone folder (`Nextructures_2027_V7.0_Setup.zip`) — extract & run `Nextructures.exe` | [Download Latest `.zip`](https://github.com/Nextructures/Nextructures/releases/latest) |
+| **Checksums & Source Code** | `SHA256SUMS.txt` verification file + full MIT source code (`.zip` / `.tar.gz`) | [All Releases](https://github.com/Nextructures/Nextructures/releases) |
+
+> *Why Releases instead of committing `.exe` / `.zip` inside git?* GitHub Releases gives fast CDN downloads, keeps `git clone` small and clean, supports automatic in-app SHA-256 update checks, and avoids GitHub's 100 MB file-size limit.
+
+---
+
+## Screenshots
+
+### 3D Structural Steel Modeling Workspace
+*Ribbon UI (`STEEL`, `CONCRETE`, `EDIT`, `MANAGE`, `DRAWINGS`, `REPORTS`, `EXPORT`, `REBAR`, `VIEW`, `ANALYSIS`, `DESIGN`), interactive OpenGL 3D viewport, parametric steel frame, 3D grid & elevation levels, snap bar, and collapsible side pane.*
+
+![Nextructures 2027 V7.0 3D Structural Modeling Workspace](docs/screenshots/workspace_3d.png)
+
+### Home Hub — Zero Login, Local-First OpenBIM Studio
+*Opens directly into your local workstation projects with one-click IFC4 / `.nxtpkg` / `.nc1` / DXF / OBJ-STL ingestion — no account or license activation required.*
+
+![Nextructures 2027 V7.0 Home Hub](docs/screenshots/home_hub.png)
 
 ---
 
@@ -13,7 +46,7 @@ Built with **Python, PySide6, OpenGL, IfcOpenShell, and optional C# .NET Open AP
 Commercial structural steel detailing suites cost thousands per seat per year and lock project data inside proprietary silos. **Nextructures 2027 V7.0** explores how far an open-source, scriptable, Python-first structural BIM engine can go:
 
 - **300+ Core Engineering Modules** — structural members, parametric steel connections, boolean cuts, concrete rebar, clash detection, erection phasing, and structural analysis utilities.
-- **300+ Desktop UI Panels & Dialogs** — PySide6 workspace, interactive 3D OpenGL viewport, Tekla-familiar workflow shortcuts, contextual property panels, drawing list manager (`Ctrl+L`), and 2D shop drawing editor.
+- **300+ Desktop UI Panels & Dialogs** — PySide6 workspace, interactive 3D OpenGL viewport, familiar detailing shortcuts, contextual property panels, drawing list manager (`Ctrl+L`), and 2D shop drawing editor.
 - **Shop Fabrication Ready** — German **DSTV `.nc1`** CNC generator & parser (`ST`, `BO`, `AK`, `IK`, `KA`, `SI`, `EN`), DXF plate export, Bar Bending Schedules (BBS), HTML/CSV Bills of Materials (BOM), KISS/CIS2/BVBS exporters.
 - **Lossless Open Interchange (`.nxtpkg` v1.0)** — transparent, SHA-256-verified ZIP+JSON structural package carrying parts, contours, offsets, booleans, bolt arrays, welds, rebar, grids, phases, assemblies, and UDAs.
 - **Zero-Plugin Streaming C# Macro Export** — generates a verified, compiling `Akit.UserScript.Script.Run(IScript)` macro paired with a UTF-8 streaming payload (`.nxtv1`) capable of reconstructing large steel models natively inside a licensed desktop CAD host without compiler limits or third-party DLLs.
@@ -54,7 +87,7 @@ Transparency matters to real steel detailers and engineering teams. Here is the 
 
 ---
 
-## Quick Start (Python 3.12 Recommended)
+## Run From Source
 
 ```powershell
 git clone https://github.com/Nextructures/Nextructures.git
@@ -64,7 +97,7 @@ py -3.12 -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements-dev.txt
 
-# Launch Desktop Hub & 3D Workspace
+# Launch Desktop Hub & 3D Workspace (or double-click NexTructures.bat)
 py NexTructures.py
 
 # Or launch CLI tools
@@ -86,13 +119,13 @@ $env:TEKLA_BIN = "C:\Program Files\Tekla Structures\2022.0\bin"
 dotnet build bridge\TeklaBridge.csproj -c Release
 ```
 
-### Build Windows Installer (PyInstaller + Inno Setup 6)
+### Build Windows Installer Locally (PyInstaller + Inno Setup 6)
 
 ```powershell
 py build_installer.py
 ```
 
-GitHub Actions (`.github/workflows/release.yml`) automatically runs the OSS compliance scan, builds the Windows installer and portable ZIP, generates `SHA256SUMS.txt` + `latest.json`, and publishes a GitHub Release when a `v*.*.*` tag is pushed.
+GitHub Actions (`.github/workflows/release.yml`) automatically runs the OSS compliance scan, builds `Nextructures_2027_V7.0_Setup.exe` and `Nextructures_2027_V7.0_Setup.zip`, generates `SHA256SUMS.txt` + `latest.json`, and publishes a GitHub Release when a `v*.*.*` tag is pushed.
 
 ---
 

@@ -787,11 +787,11 @@ class HomeScreenWindow(QMainWindow):
         brand_layout = QVBoxLayout()
         brand_layout.setSpacing(2)
         
-        lbl_logo = QLabel("<font color='#0057a8'>N</font>exTructures 2026")
+        from core.version import DISPLAY_VERSION, __version__
+        lbl_logo = QLabel(f"<font color='#0057a8'>N</font>{DISPLAY_VERSION[1:]}")
         lbl_logo.setStyleSheet("font-size: 20px; font-weight: bold; color: #0f172a; background: transparent; border: none;")
 
-        from core.version import DISPLAY_VERSION, __version__
-        lbl_version = QLabel(f"v{__version__} Official First Release")
+        lbl_version = QLabel(f"v{__version__} Open-Source Release (MIT)")
         lbl_version.setStyleSheet("font-size: 10px; color: #0284c7; font-weight: bold; background: transparent; border: none;")
         
         brand_layout.addWidget(lbl_logo)
@@ -1148,7 +1148,7 @@ class HomeScreenWindow(QMainWindow):
         aux_layout.setContentsMargins(0, 4, 0, 0)
         aux_layout.setSpacing(8)
 
-        btn_compare_meta = QPushButton("[SEARCH] Metadata Parity (Admin)")
+        btn_compare_meta = QPushButton("Metadata Parity")
         btn_compare_meta.setCursor(Qt.CursorShape.PointingHandCursor)
         btn_compare_meta.setToolTip("Compare structural schema and metadata between 2 detailing models")
         btn_compare_meta.setStyleSheet("""
@@ -1169,7 +1169,7 @@ class HomeScreenWindow(QMainWindow):
         """)
         btn_compare_meta.clicked.connect(self._open_metadata_comparator)
 
-        btn_plugins = QPushButton("[CONFIG] External C# Plugins")
+        btn_plugins = QPushButton("C# Plugins")
         btn_plugins.setCursor(Qt.CursorShape.PointingHandCursor)
         btn_plugins.setToolTip("Browse and execute external structural Detailing Open API C# plugin .dlls")
         btn_plugins.setStyleSheet("""
